@@ -1,0 +1,295 @@
+{
+  "info": {
+    "name": "Session12_Bai1 - Book API AOP",
+    "description": "Kiem thu RESTful API quan ly sach voi Spring AOP",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8081",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. GET all books - 200 OK",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/books",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books"]
+        },
+        "description": "Lay danh sach tat ca sach. Ket qua tra ve 200 OK voi danh sach JSON."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Tra ve mang JSON', function () {",
+              "    pm.expect(pm.response.json()).to.be.an('array');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. GET book by id - 200 OK",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/books/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books", "1"]
+        },
+        "description": "Lay sach co id=1. Ket qua tra ve 200 OK voi thong tin sach."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Co truong id', function () {",
+              "    pm.expect(pm.response.json()).to.have.property('id');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. GET book by id - 404 Not Found",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/books/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books", "999"]
+        },
+        "description": "Lay sach voi id khong ton tai (999). Ket qua tra ve 404 Not Found."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 404 Not Found', function () {",
+              "    pm.response.to.have.status(404);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. POST create book - 201 Created",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{baseUrl}}/api/books",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books"]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Design Patterns\",\n  \"author\": \"Gang of Four\",\n  \"price\": 450000.0\n}"
+        },
+        "description": "Them sach moi. ID tu dong sinh. Ket qua tra ve 201 Created."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 201 Created', function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "pm.test('Co id duoc sinh tu dong', function () {",
+              "    pm.expect(pm.response.json().id).to.be.a('number');",
+              "});",
+              "var jsonData = pm.response.json();",
+              "pm.collectionVariables.set('newBookId', jsonData.id);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. POST create book - 400 Bad Request",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{baseUrl}}/api/books",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books"]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"\",\n  \"author\": \"Khong co ten sach\",\n  \"price\": 100000.0\n}"
+        },
+        "description": "Them sach voi title rong. Ket qua tra ve 400 Bad Request."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 400 Bad Request', function () {",
+              "    pm.response.to.have.status(400);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. PUT update book - 200 OK",
+      "request": {
+        "method": "PUT",
+        "url": {
+          "raw": "{{baseUrl}}/api/books/2",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books", "2"]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Spring Boot thuc chien (Cap nhat)\",\n  \"author\": \"Tran Thi B\",\n  \"price\": 299000.0\n}"
+        },
+        "description": "Cap nhat toan bo thong tin sach co id=2. Ket qua tra ve 200 OK."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Gia da cap nhat', function () {",
+              "    pm.expect(pm.response.json().price).to.equal(299000.0);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. PUT update book - 404 Not Found",
+      "request": {
+        "method": "PUT",
+        "url": {
+          "raw": "{{baseUrl}}/api/books/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books", "999"]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Sach khong ton tai\",\n  \"author\": \"Khong ai\",\n  \"price\": 0.0\n}"
+        },
+        "description": "Cap nhat sach voi id khong ton tai (999). Ket qua tra ve 404 Not Found."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 404 Not Found', function () {",
+              "    pm.response.to.have.status(404);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. DELETE book - 204 No Content",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/api/books/3",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books", "3"]
+        },
+        "description": "Xoa sach co id=3. Ket qua tra ve 204 No Content."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 204 No Content', function () {",
+              "    pm.response.to.have.status(204);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. DELETE book - 404 Not Found",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/api/books/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books", "999"]
+        },
+        "description": "Xoa sach voi id khong ton tai (999). Ket qua tra ve 404 Not Found."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 404 Not Found', function () {",
+              "    pm.response.to.have.status(404);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    }
+  ]
+}
